@@ -1,0 +1,25 @@
+[project]
+name = "smutje"
+version = "0.1.0"
+description = "Telegram bot that imports shared recipe links into Mealie"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    # Pinned: smutje calls its CLI and relies on its output and local repository layout.
+    "kptncook==0.0.44",
+    "python-telegram-bot>=22.8,<23",
+    "httpx>=0.28,<0.29",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=9"]
+
+[project.scripts]
+smutje = "smutje.bot:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
