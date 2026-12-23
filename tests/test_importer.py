@@ -24,7 +24,7 @@ class FakeKptncook:
         self.calls = []
         self.homes = []
 
-    async def __call__(self, args, env):
+    async def __call__(self, args, env, timeout):
         self.calls.append(args[0])
         home = Path(env["KPTNCOOK_HOME"])
         self.homes.append(home)

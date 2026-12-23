@@ -1,9 +1,11 @@
 import asyncio
+import tempfile
 from types import SimpleNamespace
 
 import pytest
 
 from smutje.bot import Bot, Config, parse_places
+from smutje.store import Store
 
 OWNER = 1111
 WIFE = 3333
@@ -48,7 +50,9 @@ def send(chat_id, message, chat_type="private"):
     telegram = FakeTelegram()
     update = SimpleNamespace(effective_message=message,
                              effective_chat=SimpleNamespace(id=chat_id, type=chat_type))
-    asyncio.run(Bot(importer, ALLOWED).on_message(update, SimpleNamespace(bot=telegram)))
+    with tempfile.TemporaryDirectory() as state:
+        bot = Bot(importer, ALLOWED, Store(state))
+        asyncio.run(bot.on_message(update, SimpleNamespace(bot=telegram)))
     return importer, telegram
 
 
@@ -117,7 +121,7 @@ def test_parse_places():
 
 
 ENV = {"TELEGRAM_BOT_TOKEN": "t", "ALLOWED_CHAT_IDS": "1111, -100555:42", "MEALIE_URL": "http://mealie.mealie:9000/api/",
-       "MEALIE_API_TOKEN": "m", "KPTNCOOK_API_KEY": "k"}
+       "MEALIE_API_TOKEN": "m", "KPTNCOOK_API_KEY": "k", "STATE_DIR": "/data"}
 
 
 def test_config_from_env():
