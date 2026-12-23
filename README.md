@@ -1,5 +1,7 @@
 # smutje
 
+<img src="docs/logo.svg" alt="smutje logo" width="160">
+
 A Telegram bot that puts recipes into [Mealie](https://mealie.io). Share a recipe link with it,
 and it replies with the recipe's Mealie link.
 

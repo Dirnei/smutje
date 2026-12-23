@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="smutje: a chef's hat with an anchor, floating on waves">
+  <clipPath id="c"><rect width="512" height="512" rx="256"/></clipPath>
+  <g clip-path="url(#c)">
+    <rect width="512" height="512" fill="#14304f"/>
+    <g transform="rotate(-6 256 300)">
+      <g fill="#fff8ec">
+        <circle cx="166" cy="186" r="72"/>
+        <circle cx="256" cy="150" r="88"/>
+        <circle cx="346" cy="186" r="72"/>
+        <path d="M150 190H362L348 420H164Z"/>
+      </g>
+      <path d="M158 322H354L351 362H161Z" fill="#e8583e"/>
+      <g fill="none" stroke="#14304f" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="256" cy="150" r="16"/>
+        <path d="M256 166V290M224 192H288M196 236C198 270 224 290 256 290S314 270 316 236"/>
+        <path d="M180 252L196 234L214 250M298 250L316 234L332 252"/>
+      </g>
+    </g>
+    <path d="M-20 384q46-40 92 0t92 0t92 0t92 0t92 0t92 0V512H-20Z" fill="#3fa7b5"/>
+    <path d="M-66 430q46-36 92 0t92 0t92 0t92 0t92 0t92 0t92 0V512H-66Z" fill="#23788c"/>
+  </g>
+</svg>
