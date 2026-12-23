@@ -45,7 +45,9 @@ class FakeKptncook:
                     self.mealie.add("crunchy-gnocchi", entry["data"]["title"],
                                     steps=[f"Schritt {n}" for n in range(16)],
                                     extras={"kptncook_id": oid, "source": "kptncook"})
-                    self.mealie.recipes["crunchy-gnocchi"]["prepTime"] = str(entry["data"]["preparationTime"])
+                    self.mealie.recipes["crunchy-gnocchi"].update(
+                        prepTime=str(entry["data"]["preparationTime"]),
+                        recipeYield="2 Portionen", recipeServings=0.0)
         return 0, "Created 1 recipes"
 
 
@@ -108,6 +110,7 @@ def test_kptncook_link_imported_with_times():
     assert len(recipe["recipeInstructions"]) == 16
     assert (recipe["prepTime"], recipe["performTime"], recipe["totalTime"]) == (
         "25 Minuten", "30 Minuten", "55 Minuten")
+    assert recipe["recipeServings"] == 2   # the amounts are for kptncook's "2 Portionen"
 
 
 def test_kptncook_without_cooking_time():

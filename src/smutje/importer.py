@@ -1,5 +1,6 @@
 """From a message to a reply: import every link in it and say where the recipes are."""
 import logging
+import re
 
 import httpx
 
@@ -65,13 +66,20 @@ class Importer:
         recipe = await self._mealie.find_by_kptncook_id(found.oid)
         if recipe is None:
             raise KptnError("kptncook finished, but the recipe is not in Mealie")
-        await self._mealie.update(recipe.slug, _times(found))
+        await self._mealie.update(recipe.slug, {**_times(found), **_servings(recipe)})
         log.info("imported KptnCook %s as %s", found.oid, recipe.slug)
         return f"Imported from KptnCook: {recipe.name}\n{recipe.link}"
 
 
 def _already(recipe: Recipe) -> str:
     return f"Already in Mealie: {recipe.name}\n{recipe.link}"
+
+
+def _servings(recipe: Recipe) -> dict:
+    # kptncook scales the amounts to N servings and says so only as text ("2 Portionen");
+    # Mealie's servings stay 0, which it shows as 1 and scales from.
+    match = re.match(r"\s*(\d+)", recipe.yield_text)
+    return {"recipeServings": int(match.group(1))} if match else {}
 
 
 def _times(found: KptnRecipe) -> dict:

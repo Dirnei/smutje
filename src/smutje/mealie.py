@@ -18,6 +18,7 @@ class Recipe:
     link: str
     has_ingredients: bool
     has_steps: bool
+    yield_text: str = ""
 
     @property
     def complete(self) -> bool:
@@ -83,6 +84,7 @@ class Mealie:
             link=f"{self._public_url}/g/{await self._group()}/r/{data['slug']}",
             has_ingredients=any(t and t not in _NOT_FOUND for t in ingredients),
             has_steps=any(t and t not in _NOT_FOUND for t in steps),
+            yield_text=data.get("recipeYield") or "",
         )
 
     async def update(self, slug: str, fields: dict) -> None:
