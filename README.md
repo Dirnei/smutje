@@ -8,15 +8,26 @@ and it replies with the recipe's Mealie link.
 - Every other link goes to Mealie's own URL import. When Mealie finds no ingredients or steps
   on the page, the bot says so.
 - A link whose recipe is already in Mealie is not imported again.
-- Only the chats in `ALLOWED_CHAT_IDS` are answered. Messages from other chats are ignored,
-  and their chat ID is logged: to find yours, send the bot a message and read its log.
+- Only the chats and topics in `ALLOWED_CHAT_IDS` are answered. Messages from elsewhere are
+  ignored, and their chat and topic ID are logged: to find yours, send the bot a message and
+  read its log.
+- In a group it acts in one topic and answers only messages with links.
+
+## In a group with topics
+
+1. With @BotFather, turn group privacy off: `/setprivacy`, pick the bot, Disable. Otherwise
+   Telegram hands the bot only messages addressed to it. If the bot is in the group already,
+   remove it and add it again.
+2. Add the bot to the group and post something in the recipe topic.
+3. The log shows `ignored a message from chat -100…, topic …`: add `<chat>:<topic>` to
+   `ALLOWED_CHAT_IDS`.
 
 ## Configuration
 
 | variable | |
 |---|---|
 | `TELEGRAM_BOT_TOKEN` | from @BotFather |
-| `ALLOWED_CHAT_IDS` | comma-separated Telegram chat IDs |
+| `ALLOWED_CHAT_IDS` | comma-separated: `<chat>` for a direct chat, `<group>:<topic>` for one topic of a group |
 | `MEALIE_URL` | Mealie's API, e.g. `https://mealie.example.com/api` |
 | `MEALIE_PUBLIC_URL` | Mealie in a browser, for the links in replies; default: `MEALIE_URL` without `/api` |
 | `MEALIE_API_TOKEN` | a Mealie API token (profile, API Tokens) |
